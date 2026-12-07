@@ -3,3 +3,6 @@
 project-tracker-backend/.DS_Store
 .DS_Store
 project-tracker-backend/request_tracker.log
+
+# Real settings and secrets live only on the servers. Copy .env.example to .env locally.
+project-tracker-backend/.env
