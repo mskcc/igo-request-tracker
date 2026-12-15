@@ -12,8 +12,9 @@ const { logger } = require("./helpers/winston");
 const { db } = require("./db/data-access");
 
 const jwtInCookie = require("jwt-in-cookie");
-// TODO - take from a shared location on server
-jwtInCookie.configure({secret: process.env.JWT_SECRET});
+const { requireJwtSecret } = require("./helpers/jwtSecret");
+// Must match the IGO login app's JWT_SECRET, which signs the login cookie
+jwtInCookie.configure({secret: requireJwtSecret()});
 
 const app = express();
 
